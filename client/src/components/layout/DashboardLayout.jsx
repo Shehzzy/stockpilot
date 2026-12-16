@@ -8,7 +8,9 @@ export default function DashboardLayout({ nav, brand, homeTo = '/' }) {
   const { user, logout } = useAuth();
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
-  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
 
   const items = nav.filter((n) => !n.roles || n.roles.includes(user?.role));
   const linkCls = ({ isActive }) =>

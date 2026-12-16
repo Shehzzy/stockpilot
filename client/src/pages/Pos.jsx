@@ -37,7 +37,9 @@ export default function Pos() {
   const toast = useToast();
   const navigate = useNavigate();
 
-  useEffect(() => searchRef.current?.focus(), []);
+  useEffect(() => {
+    searchRef.current?.focus();
+  }, []);
   const taxRate = settings.data?.taxRate ?? 0;
   const totals = useMemo(() => previewTotals(cart, discountPct, taxRate), [cart, discountPct, taxRate]);
   const change = payment === 'cash' && tendered !== '' ? Number(tendered) - totals.total : null;
